@@ -1,4 +1,3 @@
-import { portfolioConfig } from "@/config/portfolio";
 
 export function SectionHeading({
   index,

@@ -15,7 +15,6 @@ import {
   Palette,
   Play,
   Sparkles,
-  Video,
 } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import { Reveal } from "@/components/reveal";
