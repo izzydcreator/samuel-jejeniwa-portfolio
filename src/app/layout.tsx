@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import type { CSSProperties, ReactNode } from "react";
 import { ThemeProvider } from "@/components/theme-provider";
+import { AmbientBackground } from "@/components/ambient-background";
 import { portfolioConfig } from "@/config/portfolio";
 import "./globals.css";
 
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" suppressHydrationWarning style={themeStyles}>
       <body className={`${inter.variable} ${spaceGrotesk.variable}`}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          <AmbientBackground />
           {children}
         </ThemeProvider>
       </body>
