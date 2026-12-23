@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" role="img" aria-labelledby="title desc">
+  <title id="title">Profile image placeholder</title><desc id="desc">Replace this artwork with a personal professional photograph.</desc>
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9c6b8"/><stop offset="1" stop-color="#827f76"/></linearGradient></defs>
+  <rect width="900" height="1100" fill="url(#g)"/><circle cx="450" cy="355" r="155" fill="#eee9df" opacity=".72"/><path d="M160 1050c28-255 141-392 290-392s262 137 290 392" fill="#eee9df" opacity=".72"/>
+  <text x="450" y="985" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" letter-spacing="5" fill="#514e49">REPLACE WITH YOUR PHOTO</text>
+</svg>
