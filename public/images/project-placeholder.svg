@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Project thumbnail placeholder</title><desc id="desc">Replace with a still from an approved portfolio project.</desc>
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#343a35"/><stop offset="1" stop-color="#858176"/></linearGradient></defs>
+  <rect width="1200" height="900" fill="url(#g)"/><path d="M0 720 380 350l205 170 180-220 435 420v180H0z" fill="#d66b4d" opacity=".68"/><circle cx="870" cy="240" r="100" fill="#f2e8db" opacity=".72"/>
+  <text x="600" y="790" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" letter-spacing="6" fill="#fff">PROJECT STILL / PLACEHOLDER</text>
+</svg>
