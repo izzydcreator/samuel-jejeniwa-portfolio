@@ -820,13 +820,16 @@ body {
     border-radius: 22px;
   }
   .nav-links {
-    top: calc(100% + 9px);
-    left: 0;
-    right: 0;
+    position: fixed;
+    top: calc(8px + 62px + 9px);
+    left: 14px;
+    right: 14px;
+    z-index: 51;
     padding: 13px 18px 18px;
     border: 1px solid var(--glass-border);
     border-radius: 20px;
-    background: var(--glass-surface);
+    background: var(--background);
+    background: color-mix(in srgb, var(--background) 94%, transparent);
     box-shadow: var(--glass-shadow);
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
     backdrop-filter: blur(var(--glass-blur)) saturate(160%);

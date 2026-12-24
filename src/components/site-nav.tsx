@@ -2,12 +2,22 @@
 
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { portfolioConfig } from "@/config/portfolio";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 export function SiteNav() {
   const [active, setActive] = useState("#top");
   const [open, setOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 760px)");
+    const updateMobileState = () => setIsMobile(mediaQuery.matches);
+    updateMobileState();
+    mediaQuery.addEventListener("change", updateMobileState);
+    return () => mediaQuery.removeEventListener("change", updateMobileState);
+  }, []);
 
   useEffect(() => {
     const ids = portfolioConfig.navigation.map((item) => item.href.slice(1));
@@ -37,21 +47,42 @@ export function SiteNav() {
           <span className="brand-name">{portfolioConfig.personal.name}</span>
         </a>
 
-        <nav className={`nav-links ${open ? "is-open" : ""}`} aria-label="Main navigation">
-          {portfolioConfig.navigation.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className={active === item.href ? "nav-link active" : "nav-link"}
-              onClick={closeMenu}
-            >
-              {item.label}
-            </a>
-          ))}
-          <a className="nav-mobile-cta" href="#contact" onClick={closeMenu}>
-            Let&apos;s talk <ArrowUpRight size={15} />
-          </a>
-        </nav>
+        {isMobile && open
+          ? createPortal(
+              <nav className="nav-links is-open" aria-label="Main navigation">
+                {portfolioConfig.navigation.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    className={active === item.href ? "nav-link active" : "nav-link"}
+                    onClick={closeMenu}
+                  >
+                    {item.label}
+                  </a>
+                ))}
+                <a className="nav-mobile-cta" href="#contact" onClick={closeMenu}>
+                  Let&apos;s talk <ArrowUpRight size={15} />
+                </a>
+              </nav>,
+              document.body,
+            )
+          : (
+              <nav className={`nav-links ${open ? "is-open" : ""}`} aria-label="Main navigation">
+                {portfolioConfig.navigation.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    className={active === item.href ? "nav-link active" : "nav-link"}
+                    onClick={closeMenu}
+                  >
+                    {item.label}
+                  </a>
+                ))}
+                <a className="nav-mobile-cta" href="#contact" onClick={closeMenu}>
+                  Let&apos;s talk <ArrowUpRight size={15} />
+                </a>
+              </nav>
+            )}
 
         <div className="nav-actions">
           <ThemeToggle />
